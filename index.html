@@ -35,6 +35,25 @@
 
     img {height: auto; margin: 20px auto;}
 
+    #tlacidlo {
+      font-size: 28px;
+      padding: 20px 40px;
+      border-radius: 40px;
+      /* mobil pri ťukaní nezväčšuje */
+      touch-action: manipulation;
+    }
+    #pocet {
+      font-size: 48px;
+      font-weight: bold;
+    }
+    #sprava {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .oslava {
+      background-color: #ff6f1e;
+    }
+
     </style>
 
   </head>
@@ -99,12 +118,56 @@
 </p>
 <hr>
 
+<h2>Klikačka</h2>
+<p id="info">Vedel by si byť rally zavodnik?</p>
+
+<button id="tlacidlo">Klikaj</button>
+
+<p>Kliky: <span id="pocet">0</span></p>
+<p id="sprava"></p>
+
+<hr>
+
   <h1></h1>
   <p>Zdroj: <a href="https://sk.wikipedia.org/wiki/Rely">Wikipédii</a> </p>
 
   <img src="https://dirtfish-editorial.s3-accelerate.amazonaws.com/2020/12/A153010_large.jpg"
    width="800"
     height="500"
-     alt="Audi S1 Quattro"
+     alt="Audi S1 Quattro">
+
+<script>
+  const tlacidlo = document.querySelector('#tlacidlo');
+  const vypis = document.querySelector('#pocet');
+  const sprava = document.querySelector('#sprava');
+  const info = document.querySelector('#info');
+
+  let pocet = 0;
+  let start = 0;
+
+  tlacidlo.addEventListener('click', () => {
+    if (pocet === 0) {
+      start = Date.now();
+    }
+
+    pocet = pocet + 1;
+    vypis.textContent = pocet;
+
+    const sekundy = (Date.now() - start) / 1000;
+    const rychlost = sekundy > 0 ? pocet / sekundy : 0;
+
+    if (rychlost >= 7) {
+      sprava.textContent = 'F1';
+      document.body.classList.add('oslava');
+    } else if (rychlost >= 4) {
+      sprava.textContent = 'Rally Driver';
+      document.body.classList.remove('oslava');
+    } else {
+      sprava.textContent = 'TURBO';
+      document.body.classList.remove('oslava');
+    }
+  });
+</script>
+
 </body>
 </html>
