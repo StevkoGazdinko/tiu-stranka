@@ -95,7 +95,7 @@
     }
 
     .tmava {
-      background-color: blue;
+      background-color: rgb(255, 60, 0);
       color: white;
     }
 
@@ -110,7 +110,6 @@
     }
 
     #hadaj-tlacidlo {
-      /* mobil pri ťukaní nezväčšuje */
       touch-action: manipulation;
     }
 
@@ -231,7 +230,6 @@
        alt="Audi S1 Quattro">
 
   <script>
-    // Prepínač štýlu a textu
     const prepniTlacidlo = document.querySelector('#prepni-tlacidlo');
     const veta = document.querySelector('#veta');
     const povodnyText = veta.textContent;
@@ -240,7 +238,7 @@
       const jeTmava = document.body.classList.toggle('tmava');
 
       if (jeTmava) {
-        veta.textContent = 'Toto napísal JavaScript.';
+        veta.textContent = 'Zmeň Farbu Jedným klikom.';
       } else {
         veta.textContent = povodnyText;
       }
@@ -264,7 +262,7 @@
         klikSprava.textContent = 'Rally Šofér';
         klikTlacidlo.classList.remove('oslava');
       } else {
-        klikSprava.textContent = 'Senior';
+        klikSprava.textContent = 'Spomalenec';
         klikTlacidlo.classList.remove('oslava');
       }
     });
@@ -284,7 +282,7 @@
       vypisPokusov.textContent = pokusy;
 
       if (tip === tajne) {
-        hadajSprava.textContent = 'Trefa!';
+        hadajSprava.textContent = 'Vyhral si!';
         hadajTlacidlo.disabled = true;
         hadajTlacidlo.classList.add('vyhra');
       } else if (tip < tajne) {
