@@ -2,161 +2,298 @@
 <html lang="sk">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RallyAutoSk</title>
   <style>
-
-    hr {background-color: black; height: 1px; width: 100%; margin-top: 80px; margin-bottom: 80px; border: none}
-
-    body {padding: 180px;}
-    body {color: black}
-    body {background-color:rgb(255, 218, 201)}
-
-    h2 {color: rgb(255, 102, 0, 0.822) }
-    h2 {font-size: 32px;}
-    h2 {margin-left: -2px;}
-    
-    h1 {color: rgba(255, 102, 0, 0.822) }
-    h1 {font-size: 80px;}
-    h1 {margin-left: -7px;}
-
-    h4 {margin-bottom: 5px;}
-
-    p {margin-top: 0;}
+    hr {
+      background-color: black;
+      height: 1px;
+      width: 100%;
+      margin-top: 60px;
+      margin-bottom: 60px;
+      border: none;
+    }
 
     body {
-    font-family: serif;
-    font-size: 18px; }
+      padding: 40px 20px;
+      max-width: 960px;
+      margin: 0 auto;
+      color: black;
+      background-color: rgb(255, 218, 201);
+      font-family: serif;
+      font-size: 18px;
+      line-height: 1.5;
+      transition: background-color 0.3s, color 0.3s;
+    }
 
-    .karta { border: 1px solid black; padding: 20px; margin: 20px 0; width: 95%; }
+    h1, h2, h4 {
+      font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    }
 
-    h1 {font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;}
-    h4 {font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;}
-    h2 {font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;}
+    h1 {
+      color: rgba(255, 102, 0, 0.822);
+      font-size: 64px;
+      margin-left: -4px;
+    }
 
-    img {height: auto; margin: 20px auto;}
+    h2 {
+      color: rgba(255, 102, 0, 0.822);
+      font-size: 32px;
+      margin-left: -2px;
+    }
 
-    #tlacidlo {
+    h4 {
+      margin-bottom: 5px;
+      font-size: 20px;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    .karta {
+      border: 1px solid black;
+      padding: 20px;
+      margin: 20px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 20px auto;
+    }
+
+    #klik-tlacidlo {
       font-size: 28px;
       padding: 20px 40px;
       border-radius: 40px;
-      /* mobil pri ťukaní nezväčšuje */
       touch-action: manipulation;
     }
+
     #pocet {
       font-size: 48px;
       font-weight: bold;
     }
-    #sprava {
+
+    #klik-sprava {
       font-size: 24px;
       font-weight: bold;
     }
+
     .oslava {
       background-color: #ff6f1e;
+      color: white;
     }
 
-    </style>
+    .tmava {
+      background-color: blue;
+      color: white;
+    }
 
-  </head>
-  <body>
+    #pole,
+    #hadaj-tlacidlo {
+      font-size: 24px;
+      padding: 12px 20px;
+    }
+
+    #pole {
+      width: 5em;
+    }
+
+    #hadaj-tlacidlo {
+      /* mobil pri ťukaní nezväčšuje */
+      touch-action: manipulation;
+    }
+
+    #hadaj-sprava {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .vyhra {
+      background-color: #ff6f1e;
+      color: white;
+    }
+  </style>
+</head>
+<body>
 
   <h1>Svet Rally</h1>
+
+  <p id="veta">Stlač tlačidlo a sleduj, čo sa stane.</p>
+  <button id="prepni-tlacidlo">Prepni</button>
+
   <hr>
 
   <h2>História Rally</h2>
-
-<div class="karta">
- 
-  <p>Rally je jeden z najzaujímavejších motoristických športov, pri ktorom rozhoduje rýchlosť, presnosť a odvaha.
-     Jazdci sa so svojimi špeciálne upravenými autami vydávajú na náročné trate plné zákrut, skokov a rôznych prekážok.
-      Rally sa môže jazdiť na asfalte, štrku, snehu aj blate, takže každé preteky sú niečím iné.V aute sú vždy dvaja ľudia, jazdec a spolujazdec.
-       Jazdec riadi auto a spolujazdec mu pomocou presných pokynov opisuje trať, aby vedel, čo ho čaká.
-        Preteky sú rozdelené na takzvané rýchlostné skúšky, kde sa jazdci snažia dosiahnuť čo najlepší čas.
-  </p>
-</div>
+  <div class="karta">
+    <p>
+      Rally je jeden z najzaujímavejších motoristických športov, pri ktorom rozhoduje rýchlosť, presnosť a odvaha.
+      Jazdci sa so svojimi špeciálne upravenými autami vydávajú na náročné trate plné zákrut, skokov a rôznych prekážok.
+      Rally sa môže jazdiť na asfalte, štrku, snehu aj blate, takže každé preteky sú niečím iné. V aute sú vždy dvaja ľudia, jazdec a spolujazdec.
+      Jazdec riadi auto a spolujazdec mu pomocou presných pokynov opisuje trať, aby vedel, čo ho čaká.
+      Preteky sú rozdelené na takzvané rýchlostné skúšky, kde sa jazdci snažia dosiahnuť čo najlepší čas.
+    </p>
+  </div>
   <hr>
 
-  <h2>Rally Závodnici</h2>
+  <h2>Rally jazdci</h2>
 
-<h4>Sébastien Loeb</h4>
-<p> Loeb začínal ako športovec. Od troch rokov sa venoval gymnastike a stal sa niekoľkonásobným šampiónom Alsaska.
-  K rally sa dostal v polovici 90. rokov.
-   V roku 1997 začal jazdiť regionálne rally a postupne sa dostal do programu Citroënu.
+  <h4>Sébastien Loeb</h4>
+  <p>
+    Loeb začínal ako športovec. Od troch rokov sa venoval gymnastike a stal sa niekoľkonásobným šampiónom Alsaska.
+    K rally sa dostal v polovici 90. rokov.
+    V roku 1997 začal jazdiť regionálne rally a postupne sa dostal do programu Citroënu.
     V roku 2001 vyhral juniorský svetový šampionát a v roku 2002 získal svoje prvé víťazstvo vo WRC.
-     Neskôr získal 9 titulov majstra sveta WRC za sebou.
+    Neskôr získal 9 titulov majstra sveta WRC za sebou.
+  </p>
 
-<h4>Colin McRae</h4>
-<p> McRae vyrastal v rally prostredí, jeho otec Jimmy McRae bol päťnásobným britským šampiónom v rally.
-   Colin začínal na motorkách a trialových súťažiach, neskôr presedlal na autá.
+  <h4>Colin McRae</h4>
+  <p>
+    McRae vyrastal v rally prostredí, jeho otec Jimmy McRae bol päťnásobným britským šampiónom v rally.
+    Colin začínal na motorkách a trialových súťažiach, neskôr presedlal na autá.
     Prvú rally absolvoval v roku 1985 a v roku 1987 sa prvýkrát predstavil vo WRC.
-     V roku 1991 sa stal profesionálnym jazdcom Subaru a dvakrát vyhral britský šampionát.
-      Vrchol prišiel v roku 1995, keď sa stal prvým Britom, ktorý získal titul majstra sveta v rally.
+    V roku 1991 sa stal profesionálnym jazdcom Subaru a dvakrát vyhral britský šampionát.
+    Vrchol prišiel v roku 1995, keď sa stal prvým Britom, ktorý získal titul majstra sveta v rally.
+  </p>
 
-<h4>Walter Röhrl</h4>
-<p> Röhrl nemal taký typický rodinný rally príbeh.
-   V mladosti pracoval ako šofér a veľa jazdil, pričom neskôr začal súťažiť v rally.
+  <h4>Walter Röhrl</h4>
+  <p>
+    Röhrl nemal taký typický rodinný rally príbeh.
+    V mladosti pracoval ako šofér a veľa jazdil, pričom neskôr začal súťažiť v rally.
     Prvú rally absolvoval v roku 1968 na Fiate 850 Coupé.
-     Postupne sa prepracoval medzi špičkových európskych jazdcov. Je známy najmä štyrmi víťazstvami na Rally Monte Carlo, pričom každé získal s inou automobilovou značkou.
+    Postupne sa prepracoval medzi špičkových európskych jazdcov. Je známy najmä štyrmi víťazstvami na Rally Monte Carlo, pričom každé získal s inou automobilovou značkou.
+  </p>
 
-<hr>
+  <hr>
 
-  <h2>Najslávnivejšie Preteky</h2>
-<h4>Monte Carlo</h4>
-<p>Rally Monte Carlo: Najstaršia a najnepredvídateľnejšia súťaž: kombinácia ľadu, snehu a asfaltu.
-  Koná sa v januári v monackých a francúzskych Alpách.
-   Najväčším zákerným prvkom je počasie, jazdci môžu na tej istej rýchlostnej skúške prechádzať cez suchý asfalt a skrytý ľad.
-</p>
-<h4>Keňa</h4>
-<p>Rally Safari Keňa: Kedysi platila za najbrutálnejšiu, najdlhšiu a najnebezpečnejšiu rally na svete.
-   Koná sa v divokej a nespútanej africkej prírode.Namiesto klasických úzkych tratí sa jazdilo po otvorených a prašných cestách plných obrovských kameňov, hlbokých dier, blata a vody.
+  <h2>Najslávnejšie preteky</h2>
+
+  <h4>Monte Carlo</h4>
+  <p>
+    Rally Monte Carlo: Najstaršia a najnepredvídateľnejšia súťaž: kombinácia ľadu, snehu a asfaltu.
+    Koná sa v januári v monackých a francúzskych Alpách.
+    Najväčším zákerným prvkom je počasie, jazdci môžu na tej istej rýchlostnej skúške prechádzať cez suchý asfalt a skrytý ľad.
+  </p>
+
+  <h4>Keňa</h4>
+  <p>
+    Rally Safari Keňa: Kedysi platila za najbrutálnejšiu, najdlhšiu a najnebezpečnejšiu rally na svete.
+    Koná sa v divokej a nespútanej africkej prírode. Namiesto klasických úzkych tratí sa jazdilo po otvorených a prašných cestách plných obrovských kameňov, hlbokých dier, blata a vody.
     Autá museli byť špeciálne upravené, mali na predku obrovské ochranné rámy a na streche špeciálne nasávania vzduchu, aby motor nevdýchol prach.
-</p>
-<h4>Fínsko</h4>
-<p>Rally Fínsko:Je to chrám rýchlosti a domov najslávnejších skokov v motoristickom športe.
-  Jazdí sa na širokých, ale rýchlych šotolinových cestách v severských lesoch.
-   Trate sú plné horizontov, za ktorými sa hneď mení smer jazdy. Auto v tejto rally lieta vzduchom aj desiatky metrov.
+  </p>
+
+  <h4>Fínsko</h4>
+  <p>
+    Rally Fínsko: Je to chrám rýchlosti a domov najslávnejších skokov v motoristickom športe.
+    Jazdí sa na širokých, ale rýchlych šotolinových cestách v severských lesoch.
+    Trate sú plné horizontov, za ktorými sa hneď mení smer jazdy. Auto v tejto rally lieta vzduchom aj desiatky metrov.
     Kľúčom k úspechu je dokonalá odvaha, stopercentný rozpis od spolujazdca a presné info.
-</p>
-<hr>
+  </p>
 
-<h2>Klikačka</h2>
-<p id="info">Budes klikat rychlejsie ako rally driver?</p>
+  <hr>
 
-<button id="tlacidlo">Klikaj</button>
+  <h2>Klikačka</h2>
+  <p id="info">Budeš klikať rýchlejšie ako rally driver?</p>
 
-<p>Kliky: <span id="pocet">0</span></p>
-<p id="sprava"></p>
+  <button id="klik-tlacidlo">Klikaj</button>
 
-<hr>
+  <p>Kliky: <span id="pocet">0</span></p>
+  <p id="klik-sprava"></p>
 
-  <h1></h1>
-  <p>Zdroj: <a href="https://sk.wikipedia.org/wiki/Rely">Wikipédii</a> </p>
+  <hr>
+
+  <h2>Hádaj číslo</h2>
+  <p>Myslím si číslo od 1 do 100.</p>
+
+  <input id="pole" type="number" min="1" max="100">
+  <button id="hadaj-tlacidlo">Skús</button>
+
+  <p id="hadaj-sprava"></p>
+  <p>Pokusy: <span id="pokusy">0</span></p>
+
+  <hr>
+
+  <p>Zdroj: <a href="https://sk.wikipedia.org/wiki/Rely">Wikipédia</a></p>
 
   <img src="https://dirtfish-editorial.s3-accelerate.amazonaws.com/2020/12/A153010_large.jpg"
-   width="800"
-    height="500"
-     alt="Audi S1 Quattro">
+       width="800"
+       height="500"
+       alt="Audi S1 Quattro">
 
-<script>
-  const tlacidlo = document.querySelector('#tlacidlo');
-  const vypis = document.querySelector('#pocet');
-  const sprava = document.querySelector('#sprava');
-  const info = document.querySelector('#info');
+  <script>
+    // Prepínač štýlu a textu
+    const prepniTlacidlo = document.querySelector('#prepni-tlacidlo');
+    const veta = document.querySelector('#veta');
+    const povodnyText = veta.textContent;
 
-  let pocet = 0;
+    prepniTlacidlo.addEventListener('click', () => {
+      const jeTmava = document.body.classList.toggle('tmava');
 
-  tlacidlo.addEventListener('click', () => {
-    pocet = pocet + 1;
-    vypis.textContent = pocet;
+      if (jeTmava) {
+        veta.textContent = 'Toto napísal JavaScript.';
+      } else {
+        veta.textContent = povodnyText;
+      }
+    });
 
-    if (pocet >= 70) {
-      sprava.textContent = 'F1 Zavodnik';
-    } else if (pocet >= 40) {
-      sprava.textContent = 'Rally Šofer';
-    } else {
-      sprava.textContent = 'Senior';
-    }
-  });
-</script>
+    // Klikačka
+    const klikTlacidlo = document.querySelector('#klik-tlacidlo');
+    const vypisKlikov = document.querySelector('#pocet');
+    const klikSprava = document.querySelector('#klik-sprava');
+
+    let pocet = 0;
+
+    klikTlacidlo.addEventListener('click', () => {
+      pocet = pocet + 1;
+      vypisKlikov.textContent = pocet;
+
+      if (pocet >= 70) {
+        klikSprava.textContent = 'F1 Závodník';
+        klikTlacidlo.classList.add('oslava');
+      } else if (pocet >= 40) {
+        klikSprava.textContent = 'Rally Šofér';
+        klikTlacidlo.classList.remove('oslava');
+      } else {
+        klikSprava.textContent = 'Senior';
+        klikTlacidlo.classList.remove('oslava');
+      }
+    });
+
+    // Hádaj číslo
+    const pole = document.querySelector('#pole');
+    const hadajTlacidlo = document.querySelector('#hadaj-tlacidlo');
+    const hadajSprava = document.querySelector('#hadaj-sprava');
+    const vypisPokusov = document.querySelector('#pokusy');
+
+    const tajne = Math.floor(Math.random() * 100) + 1;
+    let pokusy = 0;
+
+    hadajTlacidlo.addEventListener('click', () => {
+      const tip = Number(pole.value);
+      pokusy = pokusy + 1;
+      vypisPokusov.textContent = pokusy;
+
+      if (tip === tajne) {
+        hadajSprava.textContent = 'Trefa!';
+        hadajTlacidlo.disabled = true;
+        hadajTlacidlo.classList.add('vyhra');
+      } else if (tip < tajne) {
+        hadajSprava.textContent = 'Viac.';
+      } else {
+        hadajSprava.textContent = 'Menej.';
+      }
+    });
+  </script>
 
 </body>
 </html>
